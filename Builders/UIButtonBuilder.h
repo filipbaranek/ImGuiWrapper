@@ -45,6 +45,18 @@ public:
         return *this;
     }
 
+    ButtonConfigBuilder& imageBackground(const ImVec4& imageBackground)
+    {
+        m_config.imageBackground = imageBackground;
+        return *this;
+    }
+
+    ButtonConfigBuilder& imageTint(const ImVec4& imageTint)
+    {
+        m_config.imageTint = imageTint;
+        return *this;
+    }
+
     ButtonConfigBuilder& framePadding(const ImVec2& padding)
     {
         m_config.framePadding = padding;

@@ -3,48 +3,58 @@
 namespace ui::components
 {
 
-    CollapsingHeader::CollapsingHeader(const std::string& name, std::shared_ptr<ui::styling::IConfig> config)
+    CollapsingHeader::CollapsingHeader(
+        const std::string& name,
+        std::shared_ptr<ui::styling::IConfig> config)
         : Component(name, std::move(config))
     {
     }
 
     void CollapsingHeader::render()
     {
-        auto* collapsingHeaderConfig = dynamic_cast<ui::styling::CollapsingHeaderConfig*>(m_config.get());
+        auto* collapsingHeaderConfig =
+            dynamic_cast<ui::styling::CollapsingHeaderConfig*>(m_config.get());
 
         if (!collapsingHeaderConfig)
         {
             return;
         }
 
-        const bool isOpen = ui::styling::CollapsingHeader::initConfig(m_name, *collapsingHeaderConfig);
+        std::function<void(int)> renderHeaderContent;
+        if (!m_headerComponents.empty())
+        {
+            renderHeaderContent = [this](int position) {
+                bool hasPreviousComponent = false;
+                for (auto& headerComponent : m_headerComponents)
+                {
+                    if (static_cast<int>(headerComponent.position) != position ||
+                        !headerComponent.component->isVisible())
+                    {
+                        continue;
+                    }
+
+                    if (hasPreviousComponent)
+                    {
+                        ImGui::SameLine();
+                    }
+                    headerComponent.component->render();
+                    hasPreviousComponent = true;
+                }
+            };
+        }
+
+        const bool isOpen = ui::styling::CollapsingHeader::initConfig(
+            displayNameWithId(),
+            id(),
+            *collapsingHeaderConfig,
+            std::move(renderHeaderContent));
         if (!isOpen)
         {
             ui::styling::CollapsingHeader::destroy(*collapsingHeaderConfig);
             return;
         }
 
-        for (auto& layout : m_layouts)
-        {
-            if (!layout->isVisible())
-            {
-                continue;
-            }
-
-            ui::styling::CollapsingHeader::addToLayout([&]() {
-                for (auto& component : layout->components())
-                {
-                    if (component->isVisible())
-                    {
-                        component->render();
-                    }
-                    else
-                    {
-                        ImGui::Dummy(ImVec2{0.0f, ImGui::GetFrameHeight()});
-                    }
-                }
-            }, layout->margin());
-        }
+        Layout::renderLayouts(m_layouts);
 
         ui::styling::CollapsingHeader::destroy(*collapsingHeaderConfig);
     }

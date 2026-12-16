@@ -26,7 +26,7 @@ namespace ui::styling
         Drag() = delete;
 
         template <typename T>
-        static void render(std::string &name, T *value, IConfig *config);
+        static void render(const std::string &name, T *value, IConfig *config);
 
     private:
         template <typename T>
@@ -45,22 +45,18 @@ namespace ui::styling
         template <typename T>
         static void destroy(DragConfig<T> *config)
         {
-            ImGui::PopStyleColor(config->styles.appliedColorStyles);
-            ImGui::PopStyleVar(config->styles.appliedVarStyles);
-
-            config->styles.appliedColorStyles = 0;
-            config->styles.appliedVarStyles = 0;
+            config->styles.popAll();
         }
     };
 
     template <typename T>
-    inline void Drag::render(std::string &, T *, IConfig *)
+    inline void Drag::render(const std::string &, T *, IConfig *)
     {
         throw std::logic_error("Unsupported type for drag");
     }
 
     template <>
-    inline void Drag::render<float>(std::string &name, float *value, IConfig *config)
+    inline void Drag::render<float>(const std::string &name, float *value, IConfig *config)
     {
         auto *dragConfig = dynamic_cast<DragConfig<float> *>(config);
         if (dragConfig == nullptr) {

@@ -33,7 +33,7 @@ namespace ui::components
         {
             const auto [begin,end] = m_getRoots();
             ui::styling::Tree::render(
-                m_name,
+                displayNameWithId(),
                 begin,
                 end,
                 m_getChildren,

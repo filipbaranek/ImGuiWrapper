@@ -9,7 +9,7 @@ namespace ui::components
         std::shared_ptr<ui::styling::IConfig> config,
         std::function<void(Button*)>          action)
         : Button(name, std::move(config), std::move(action))
-        , m_textureID((ImTextureID)(intptr_t)ImageLoader::loadImage(iconFilePath.c_str()))
+        , m_textureID(static_cast<ImTextureID>(ImageLoader::loadImage(iconFilePath.c_str())))
     { }
 
     void ImageButton::render()
@@ -17,7 +17,7 @@ namespace ui::components
         ui::styling::Button::render<ui::ButtonType::IMAGE>(this);
     }
 
-    const int ImageButton::textureID() const
+    ImTextureID ImageButton::textureID() const
     {
         return m_textureID;
     }

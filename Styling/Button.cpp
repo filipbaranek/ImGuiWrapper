@@ -45,14 +45,6 @@ namespace ui::styling
         if (config->font != nullptr)
         {
             ImGui::PushFont(config->font);
-
-            ImVec2 textSize = ImGui::CalcTextSize("Aa");
-
-            float scaleX = ImGui::GetFontSize() * (config->realSize.x / textSize.x);
-            float scaleY = ImGui::GetFontSize() * (config->realSize.y / textSize.y);
-            float scale  = std::min(scaleX, scaleY);
-
-            ImGui::SetWindowFontScale(scale);
         }
 
         config->styles.appliedColorStyles += 3;
@@ -63,15 +55,10 @@ namespace ui::styling
     {
         if (config->font != nullptr)
         {
-            ImGui::SetWindowFontScale(1.0f);
             ImGui::PopFont();
         }
 
-        ImGui::PopStyleColor(config->styles.appliedColorStyles);
-        ImGui::PopStyleVar(config->styles.appliedVarStyles);
-
-        config->styles.appliedColorStyles = 0;
-        config->styles.appliedVarStyles = 0;
+        config->styles.popAll();
     }
 
     void Button::onRadioButtonClick(ui::components::RadioButton* button)

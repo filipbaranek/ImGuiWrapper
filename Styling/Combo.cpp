@@ -5,9 +5,20 @@ namespace ui::styling
 
     void Combo::initConfig(ComboConfig* config)
     {
+        if (config->font != nullptr)
+        {
+            ImGui::PushFont(config->font);
+        }
         ImGui::PushStyleColor(ImGuiCol_FrameBg, config->frameBackground);
         ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, config->frameBackgroundHovered);
         ImGui::PushStyleColor(ImGuiCol_FrameBgActive, config->frameBackgroundActive);
+        if (config->customArrowButtonBackground)
+        {
+            ImGui::PushStyleColor(ImGuiCol_Button, config->arrowButtonBackground);
+            ImGui::PushStyleColor(ImGuiCol_ButtonHovered, config->arrowButtonBackgroundHovered);
+            ImGui::PushStyleColor(ImGuiCol_ButtonActive, config->arrowButtonBackgroundActive);
+            config->styles.appliedColorStyles += 3;
+        }
         if (config->frameBorderSize > 0.0f || config->popUpBorderSize > 0.0f)
         {
             ImGui::PushStyleColor(ImGuiCol_Border, config->border);
@@ -46,11 +57,11 @@ namespace ui::styling
 
     void Combo::destroy(ComboConfig* config)
     {
-        ImGui::PopStyleColor(config->styles.appliedColorStyles);
-        ImGui::PopStyleVar(config->styles.appliedVarStyles);
-
-        config->styles.appliedColorStyles = 0;
-        config->styles.appliedVarStyles = 0;
+        config->styles.popAll();
+        if (config->font != nullptr)
+        {
+            ImGui::PopFont();
+        }
     }
 
 } // namespace ui::styling

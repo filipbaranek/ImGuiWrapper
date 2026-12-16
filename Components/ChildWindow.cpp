@@ -18,27 +18,7 @@ namespace ui::components
         ui::styling::ChildWindow::setSize(*childWindowConfig);
         ui::styling::ChildWindow::init(*childWindowConfig);
 
-        for (auto& layout : m_layouts)
-        {
-            if (!layout->isVisible())
-            {
-                continue;
-            }
-
-            ui::styling::ChildWindow::addToLayout([&]() {
-                for (auto& component : layout->components())
-                {
-                    if (component->isVisible())
-                    {
-                        component->render();
-                    }
-                    else
-                    {
-                        ImGui::Dummy(ImVec2{0.0f, ImGui::GetFrameHeight()});
-                    }
-                }
-            }, layout->margin());
-        }
+        Layout::renderLayouts(m_layouts);
 
         ui::styling::ChildWindow::destroy(*childWindowConfig);
     }

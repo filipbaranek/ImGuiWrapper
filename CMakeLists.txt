@@ -20,6 +20,8 @@ set(WRAPPER_SOURCES
     Components/Label.h
     Components/Layout.h
     Components/Linkable.h
+    Components/Menu.cpp
+    Components/Menu.h
     Components/RadioButton.cpp
     Components/RadioButton.h
     Components/RadioImageButton.cpp
@@ -47,6 +49,8 @@ set(WRAPPER_SOURCES
     Styling/InputBox.h
     Styling/Label.cpp
     Styling/Label.h
+    Styling/Menu.cpp
+    Styling/Menu.h
     Styling/Slider.h
     Styling/Window.cpp
     Styling/Window.h

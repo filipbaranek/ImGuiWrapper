@@ -48,34 +48,12 @@ namespace ui::styling
     void ChildWindow::destroy(ChildWindowConfig& config)
     {
         ImGui::EndChild();
-        ImGui::PopStyleColor(config.styles.appliedColorStyles);
-        ImGui::PopStyleVar(config.styles.appliedVarStyles);
-
-        config.styles.appliedColorStyles = 0;
-        config.styles.appliedVarStyles = 0;
+        config.styles.popAll();
     }
 
     void ChildWindow::addToLayout(std::function<void()> asignComponents, const ImVec2& margin)
     {
-        const ImVec2 windowSize       = ImGui::GetWindowSize();
-        const float responsiveMarginX = windowSize.x * margin.x;
-        const float responsiveMarginY = windowSize.y * margin.y;
-
-        if (responsiveMarginX > 0.0f)
-        {
-            ImGui::Indent(responsiveMarginX);
-        }
-        ImGui::Dummy(ImVec2{0.0f, responsiveMarginY});
-        ImGui::BeginGroup();
-
-        asignComponents();
-        
-        ImGui::EndGroup();
-        ImGui::Dummy(ImVec2{0.0f, responsiveMarginY});
-        if (responsiveMarginX > 0.0f)
-        {
-            ImGui::Unindent(responsiveMarginX);
-        }
+        ui::styling::addToLayout(asignComponents, margin);
     }
 
 } // ui::styling

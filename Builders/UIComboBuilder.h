@@ -17,6 +17,12 @@ public:
         return *this;
     }
 
+    ComboConfigBuilder& font(ImFont* font)
+    {
+        m_config.font = font;
+        return *this;
+    }
+
     ComboConfigBuilder& frameBackgroundHovered(const ImVec4& color)
     {
         m_config.frameBackgroundHovered = color;
@@ -26,6 +32,27 @@ public:
     ComboConfigBuilder& frameBackgroundActive(const ImVec4& color)
     {
         m_config.frameBackgroundActive = color;
+        return *this;
+    }
+
+    ComboConfigBuilder& arrowButtonBackground(const ImVec4& color)
+    {
+        m_config.arrowButtonBackground = color;
+        m_config.customArrowButtonBackground = true;
+        return *this;
+    }
+
+    ComboConfigBuilder& arrowButtonBackgroundHovered(const ImVec4& color)
+    {
+        m_config.arrowButtonBackgroundHovered = color;
+        m_config.customArrowButtonBackground = true;
+        return *this;
+    }
+
+    ComboConfigBuilder& arrowButtonBackgroundActive(const ImVec4& color)
+    {
+        m_config.arrowButtonBackgroundActive = color;
+        m_config.customArrowButtonBackground = true;
         return *this;
     }
 

@@ -18,7 +18,7 @@ namespace ui::components
 
         void render() override
         {
-            ui::styling::Label::render<TextType>(m_name,m_config.get());
+            ui::styling::Label::render<TextType>(m_displayName,m_config.get());
         }
     };
 

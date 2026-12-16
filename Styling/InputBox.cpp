@@ -9,6 +9,10 @@ namespace ui::styling
 
         ImGui::PushStyleColor(ImGuiCol_FrameBg, inputBoxConfig->background);
         ImGui::SetNextItemWidth(inputBoxConfig->width * ImGui::GetWindowSize().x);
+        if (inputBoxConfig->font != nullptr)
+        {
+            ImGui::PushFont(inputBoxConfig->font);
+        }
 
         ++inputBoxConfig->styles.appliedColorStyles;
     }
@@ -17,9 +21,11 @@ namespace ui::styling
     {
         auto* inputBoxConfig = dynamic_cast<InputBoxConfig*>(config);
 
-        ImGui::PopStyleColor(inputBoxConfig->styles.appliedColorStyles);
-
-        inputBoxConfig->styles.appliedColorStyles = 0;
+        inputBoxConfig->styles.popAll();
+        if (inputBoxConfig->font != nullptr)
+        {
+            ImGui::PopFont();
+        }
     }
 
 } // ui::styling

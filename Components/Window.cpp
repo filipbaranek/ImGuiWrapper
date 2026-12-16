@@ -20,8 +20,10 @@ namespace ui::components
 
         ImVec2 actualClickPos(pos.x + clickPos.x, pos.y + clickPos.y); 
 
-        return actualClickPos.x >= m_windowConfig.pos.rawPos.x && actualClickPos.x <= bottomRight.x &&
-            actualClickPos.y >= m_windowConfig.pos.rawPos.y && actualClickPos.y <= bottomRight.y;
+        return actualClickPos.x >= m_windowConfig.pos.rawPos.x &&
+            actualClickPos.x <= bottomRight.x &&
+            actualClickPos.y >= m_windowConfig.pos.rawPos.y &&
+            actualClickPos.y <= bottomRight.y;
     }
 
     bool Window::isVisible()
@@ -31,8 +33,8 @@ namespace ui::components
 
     void Window::render()
     {
-        // Must run before the visibility check: it also re-evaluates the resolution range (setInRange/setOutOfRange),
-        // so an out-of-range window could otherwise never become visible again
+        // Must run before the visibility check: it also re-evaluates the resolution range
+        // (setInRange/setOutOfRange), so an out-of-range window could otherwise never become visible again
         if (!m_windowConfig.pos.relativePosition)
         {
             ui::styling::Window::setPosAndSize(m_windowConfig);
@@ -49,28 +51,8 @@ namespace ui::components
 
         ui::styling::Window::init(m_windowConfig);
 
-        for (auto& layout : m_layouts)
-        {
-            if (!layout->isVisible())
-            {
-                continue;
-            }
+        Layout::renderLayouts(m_layouts);
 
-            ui::styling::Window::addToLayout([&]() {
-                for (auto& component : layout->components())
-                {
-                    if (component->isVisible())
-                    {
-                        component->render();
-                    }
-                    else
-                    {
-                        ImGui::Dummy(ImVec2{ 0.0f, ImGui::GetFrameHeight() });
-                    }
-                }
-            }, layout->margin());
-        }
-        
         ui::styling::Window::destroy(m_windowConfig);
     }
 

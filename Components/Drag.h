@@ -16,7 +16,7 @@ namespace ui::components
 
         void render() override
         {
-            ui::styling::Drag::render<T>(m_name, this->m_valPtr, m_config.get());
+            ui::styling::Drag::render<T>(displayNameWithId(), this->m_valPtr, m_config.get());
         }
 
         T* inputValue() const

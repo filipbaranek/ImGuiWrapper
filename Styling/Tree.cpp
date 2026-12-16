@@ -22,11 +22,7 @@ namespace ui::styling
 
     void Tree::destroy(TreeConfig* config)
     {
-        ImGui::PopStyleColor(config->styles.appliedColorStyles);
-        ImGui::PopStyleVar(config->styles.appliedVarStyles);
-
-        config->styles.appliedColorStyles = 0;
-        config->styles.appliedVarStyles = 0;
+        config->styles.popAll();
     }
 
     void Tree::renderNodes(const std::string& name, const std::vector<Node>& nodes, TreeConfig* config)

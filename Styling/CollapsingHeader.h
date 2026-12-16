@@ -17,6 +17,7 @@ namespace ui::styling
         ImVec2 framePadding{};
         float frameRounding{};
         ImGuiTreeNodeFlags flags{ImGuiTreeNodeFlags_SpanAvailWidth};
+        float contentWidth = 0.18f; // Fraction of the available header width.
     };
 
     class CollapsingHeader
@@ -26,7 +27,11 @@ namespace ui::styling
 
         static void addToLayout(std::function<void()> assignComponents, const ImVec2& margin = {});
 
-        static bool initConfig(const std::string& name, CollapsingHeaderConfig& config);
+        static bool initConfig(
+            const std::string& name,
+            const std::string& id,
+            CollapsingHeaderConfig& config,
+            std::function<void(int)> renderHeaderContent = {});
 
         static void destroy(CollapsingHeaderConfig& config);
     };

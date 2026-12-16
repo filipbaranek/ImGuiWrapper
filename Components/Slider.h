@@ -15,7 +15,7 @@ namespace ui::components
 
         void render() override
         {
-            ui::styling::Slider::render(m_name, this->m_valPtr, m_config.get());
+            ui::styling::Slider::render(displayNameWithId(), this->m_valPtr, m_config.get());
         }
 
         T* inputValue() const

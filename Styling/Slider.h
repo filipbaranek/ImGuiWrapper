@@ -1,4 +1,5 @@
 #pragma once
+#include <stdexcept>
 #include <string>
 #include "Common.h"
 
@@ -24,7 +25,7 @@ namespace ui::styling
         Slider() = delete;
 
         template<typename T>
-        static void render(std::string& name, T* value, IConfig* config);
+        static void render(const std::string& name, T* value, IConfig* config);
 
     private:
         template<typename T>
@@ -43,22 +44,24 @@ namespace ui::styling
         template<typename T>
         static void destroy(SliderConfig<T>* config)
         {
-            ImGui::PopStyleColor(config->styles.appliedColorStyles);
-
-            config->styles.appliedColorStyles = 0;
+            config->styles.popAll();
         }
     };
 
     template<typename T>
-    inline void Slider::render(std::string& name, T* value, IConfig* config)
+    inline void Slider::render(const std::string& name, T* value, IConfig* config)
     {
         throw std::logic_error("Unsupported type for slider");
     }
 
     template<>
-    inline void Slider::render<int>(std::string& name, int* value, IConfig* config)
+    inline void Slider::render<int>(const std::string& name, int* value, IConfig* config)
     {
         auto* sliderConfig = dynamic_cast<SliderConfig<int>*>(config);
+        if (sliderConfig == nullptr)
+        {
+            throw std::invalid_argument("Slider requires a SliderConfig");
+        }
 
         initConfig(sliderConfig);
 
@@ -68,9 +71,13 @@ namespace ui::styling
     }
 
     template<>
-    inline void Slider::render<float>(std::string& name, float* value, IConfig* config)
+    inline void Slider::render<float>(const std::string& name, float* value, IConfig* config)
     {
         auto* sliderConfig = dynamic_cast<SliderConfig<float>*>(config);
+        if (sliderConfig == nullptr)
+        {
+            throw std::invalid_argument("Slider requires a SliderConfig");
+        }
 
         initConfig(sliderConfig);
 

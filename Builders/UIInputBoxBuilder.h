@@ -20,6 +20,12 @@ public:
         return *this;
     }
 
+    InputBoxBuilder& font(ImFont* font)
+    {
+        m_config.font = font;
+        return *this;
+    }
+
     std::shared_ptr<ui::styling::InputBoxConfig> build()
     {
         return std::make_shared<ui::styling::InputBoxConfig>(std::move(m_config));

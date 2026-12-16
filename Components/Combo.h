@@ -41,7 +41,7 @@ namespace ui::components
             }
 
             ui::styling::Combo::render(
-                m_name,
+                displayNameWithId(),
                 m_getPreview(),
                 begin,
                 end,

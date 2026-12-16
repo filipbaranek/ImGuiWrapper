@@ -71,6 +71,12 @@ public:
         return *this;
     }
 
+    WindowSizeConfigBuilder& subtractHeight(float pixels)
+    {
+        m_config.subtractHeight = pixels;
+        return *this;
+    }
+
     WindowSizeConfigBuilder& minWidth(float windowMinWidth)
     {
         m_config.minWidth = windowMinWidth;
@@ -80,6 +86,18 @@ public:
     WindowSizeConfigBuilder& minHeight(float windowMinHeight)
     {
         m_config.minHeight = windowMinHeight;
+        return *this;
+    }
+
+    WindowSizeConfigBuilder& maxWidth(float windowMaxWidth)
+    {
+        m_config.maxWidth = windowMaxWidth;
+        return *this;
+    }
+
+    WindowSizeConfigBuilder& maxHeight(float windowMaxHeight)
+    {
+        m_config.maxHeight = windowMaxHeight;
         return *this;
     }
 
@@ -110,6 +128,36 @@ public:
     WindowTitleBarBuilder& font(ImFont* font)
     {
         m_config.font = font;
+        return *this;
+    }
+
+    WindowTitleBarBuilder& custom(bool custom = true)
+    {
+        m_config.custom = custom;
+        return *this;
+    }
+
+    WindowTitleBarBuilder& height(float height)
+    {
+        m_config.height = height;
+        return *this;
+    }
+
+    WindowTitleBarBuilder& leftPadding(float leftPadding)
+    {
+        m_config.leftPadding = leftPadding;
+        return *this;
+    }
+
+    WindowTitleBarBuilder& content(std::function<void()> content)
+    {
+        m_config.content = std::move(content);
+        return *this;
+    }
+
+    WindowTitleBarBuilder& undockButtonLabel(std::string label)
+    {
+        m_config.undockButtonLabel = std::move(label);
         return *this;
     }
 
@@ -176,6 +224,24 @@ public:
     WindowConfigBuilder& titleBar(const ui::styling::WindowTitleBarConfig& titleBar)
     {
         m_config.titleBar = titleBar;
+        return *this;
+    }
+
+    WindowConfigBuilder& checkResolution(bool checkResolution)
+    {
+        m_config.checkResolution = checkResolution;
+        return *this;
+    }
+
+    WindowConfigBuilder& minWindowSize(const ImVec2& minWindowSize)
+    {
+        m_config.minWindowSize = minWindowSize;
+        return *this;
+    }
+
+    WindowConfigBuilder& sizeConstraints(const ImVec2& minSize, const ImVec2& maxSize)
+    {
+        m_config.sizeConstraints = std::make_pair(minSize, maxSize);
         return *this;
     }
 

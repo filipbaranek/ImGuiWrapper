@@ -22,7 +22,10 @@ namespace ui::components
     class Button : public Component
     {
     public:
-        Button(const std::string& name, std::shared_ptr<ui::styling::IConfig> config, std::function<void(Button*)> action);
+        Button(
+            const std::string& name,
+            std::shared_ptr<ui::styling::IConfig> config,
+            std::function<void(Button*)> action);
 
         virtual ~Button() = default;
 

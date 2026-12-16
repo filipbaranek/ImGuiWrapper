@@ -16,6 +16,8 @@ namespace ui::styling
         ImVec4  background;
         ImVec4  onHoverOverColor;
         ImVec4  onClickColor;
+        ImVec4  imageBackground = Color::transparent;
+        ImVec4  imageTint = Color::white;
         ImVec2  framePadding;
     };
 
@@ -56,7 +58,7 @@ namespace ui::styling
     {
         const ImVec2 buttonSize = config->realSize;
 
-        if (ImGui::Button(button->name().c_str(), buttonSize))
+        if (ImGui::Button(button->displayNameWithId().c_str(), buttonSize))
         {
             button->execute();
         }
@@ -69,7 +71,7 @@ namespace ui::styling
 
         const ImVec2 buttonSize = config->realSize;
 
-        if (ImGui::Button(radioButton->name().c_str(), buttonSize))
+        if (ImGui::Button(radioButton->displayNameWithId().c_str(), buttonSize))
         {
             onRadioButtonClick(radioButton);
             radioButton->execute();
@@ -83,7 +85,14 @@ namespace ui::styling
 
         const ImVec2 buttonSize = config->realSize;
 
-        if (ImGui::ImageButton(button->name().c_str(), imageButton->textureID(), buttonSize))
+        if (ImGui::ImageButton(
+                button->displayNameWithId().c_str(),
+                imageButton->textureID(),
+                buttonSize,
+                ImVec2{0.0f, 0.0f},
+                ImVec2{1.0f, 1.0f},
+                config->imageBackground,
+                config->imageTint))
         {
             button->execute();
         }
@@ -96,7 +105,14 @@ namespace ui::styling
 
         const ImVec2 buttonSize = config->realSize;
 
-        if (ImGui::ImageButton(radioImageButton->name().c_str(), radioImageButton->textureID(), buttonSize))
+        if (ImGui::ImageButton(
+                radioImageButton->displayNameWithId().c_str(),
+                radioImageButton->textureID(),
+                buttonSize,
+                ImVec2{0.0f, 0.0f},
+                ImVec2{1.0f, 1.0f},
+                config->imageBackground,
+                config->imageTint))
         {
             onRadioButtonClick(radioImageButton);
             radioImageButton->execute();

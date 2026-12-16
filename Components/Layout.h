@@ -43,6 +43,31 @@ namespace ui::components
             m_isVisible = isVisible;
         }
 
+        static void renderLayouts(const std::vector<std::unique_ptr<Layout>>& layouts)
+        {
+            for (const auto& layout : layouts)
+            {
+                if (!layout->isVisible())
+                {
+                    continue;
+                }
+
+                ui::styling::addToLayout([&]() {
+                    for (const auto& component : layout->components())
+                    {
+                        if (component->isVisible())
+                        {
+                            component->render();
+                        }
+                        else
+                        {
+                            ImGui::Dummy(ImVec2{0.0f, ImGui::GetFrameHeight()});
+                        }
+                    }
+                }, layout->margin());
+            }
+        }
+
     private:
         bool                                                 m_isVisible;
         const ImVec2                                         m_margin;

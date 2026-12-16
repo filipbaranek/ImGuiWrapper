@@ -10,6 +10,7 @@ namespace ui::styling
     {
         float  width;
         ImVec4 background;
+        ImFont* font{nullptr};
     };
 
     class InputBox

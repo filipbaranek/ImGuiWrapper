@@ -1,5 +1,6 @@
 #include "CheckBox.h"
 #include "Components/CheckBox.h"
+#include <stdexcept>
 
 namespace ui::styling
 {
@@ -15,9 +16,7 @@ namespace ui::styling
             ImGui::PushStyleColor(ImGuiCol_FrameBgActive, config->activeBackground);
             ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, config->framePadding);
 
-            std::string checkBoxName = "##" + checkBox->name();
-
-            ImGui::Checkbox(checkBoxName.c_str(), checkBox->isChecked());
+            ImGui::Checkbox(checkBox->displayNameWithId().c_str(), checkBox->isChecked());
 
             config->styles.appliedColorStyles += 4;
             ++config->styles.appliedVarStyles;
@@ -25,11 +24,7 @@ namespace ui::styling
 
         void destroy(CheckBoxConfig* config)
         {
-            ImGui::PopStyleColor(config->styles.appliedColorStyles);
-            ImGui::PopStyleVar(config->styles.appliedVarStyles);
-
-            config->styles.appliedColorStyles = 0;
-            config->styles.appliedVarStyles = 0;
+            config->styles.popAll();
         }
 
     } // namespace
@@ -37,6 +32,10 @@ namespace ui::styling
     void CheckBox::render(ui::components::CheckBox* checkBox)
     {
         auto* config = dynamic_cast<CheckBoxConfig*>(checkBox->config());
+        if (config == nullptr)
+        {
+            throw std::invalid_argument("CheckBox requires a CheckBoxConfig");
+        }
 
         init(checkBox, config);
         destroy(config);

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <stdexcept>
 #include <utility>
 
 #include <Styling/CollapsingHeader.h>
@@ -44,6 +45,17 @@ public:
     CollapsingHeaderConfigBuilder& flags(ImGuiTreeNodeFlags flags)
     {
         m_config.flags = flags;
+        return *this;
+    }
+
+    CollapsingHeaderConfigBuilder& contentWidth(float width)
+    {
+        if (width <= 0.0f || width > 1.0f)
+        {
+            throw std::invalid_argument("CollapsingHeader content width must be in (0, 1]");
+        }
+
+        m_config.contentWidth = width;
         return *this;
     }
 

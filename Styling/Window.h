@@ -2,6 +2,8 @@
 #include <imgui.h>
 #include <string>
 #include <functional>
+#include <optional>
+#include <utility>
 #include "Common.h"
 
 namespace ui::styling
@@ -19,8 +21,11 @@ namespace ui::styling
     {
         float  width;       // represents percentage of screen to achieve responsive design - implicitly responsive (no need to define)
         float  height;      // represents percentage of screen to achieve responsive design - implicitly responsive (no need to define)
+        float  subtractHeight = 0.0f;
         float  minWidth;    // represents percentage of screen to achieve responsive design
         float  minHeight;   // represents percentage of screen to achieve responsive design
+        float  maxWidth = 1.0f;  // Maximum window width as a fraction of the viewport
+        float  maxHeight = 1.0f; // Maximum window height as a fraction of the viewport
         ImVec2 rawSize;     // used automaticly by IWindow class
         ImVec2 realSize;    // auto fit size value
         
@@ -30,6 +35,11 @@ namespace ui::styling
     {
         ImVec4  background;
         ImFont* font;
+        bool custom = false;
+        float height = 0.0f;
+        float leftPadding = -1.0f;
+        std::string undockButtonLabel = "Undock";
+        std::function<void()> content;
     };
 
     struct WindowConfig
@@ -43,7 +53,10 @@ namespace ui::styling
         WindowSizeConfig     size;
         WindowTitleBarConfig titleBar;
         AppliedStyling       styles;
-        ImVec2 viewPortSize;
+        ImVec2               viewPortSize;
+        bool                 checkResolution = true;
+        std::optional<ImVec2> minWindowSize;
+        std::optional<std::pair<ImVec2, ImVec2>> sizeConstraints;
     };
 
     class Window

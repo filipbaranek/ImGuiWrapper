@@ -5,7 +5,7 @@ namespace ui::components
 {
 
     CheckBox::CheckBox(const std::string& name, std::shared_ptr<ui::styling::IConfig> config)
-        : Component(name, std::move(config))
+        : Component("##" + name, std::move(config))
         , m_isChecked{}
     { }
 

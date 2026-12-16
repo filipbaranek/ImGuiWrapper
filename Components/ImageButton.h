@@ -19,7 +19,7 @@ namespace ui::components
 
         void render() override;
 
-        const int textureID() const;
+        ImTextureID textureID() const;
 
     private:
         ImTextureID m_textureID;

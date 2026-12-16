@@ -14,8 +14,13 @@ namespace ui::styling
     struct ComboConfig : IConfig
     {
         ImVec4 frameBackground{};
+        ImFont* font{nullptr};
         ImVec4 frameBackgroundHovered{};
         ImVec4 frameBackgroundActive{};
+        ImVec4 arrowButtonBackground{};
+        ImVec4 arrowButtonBackgroundHovered{};
+        ImVec4 arrowButtonBackgroundActive{};
+        bool customArrowButtonBackground = false;
         ImVec4 border{};
         ImVec4 text{};
         ImVec4 popUpBackground{};
@@ -111,7 +116,29 @@ namespace ui::styling
             ComboConfig* config)
         {
             initConfig(config);
-            if (ImGui::BeginCombo(name.c_str(), preview.c_str()))
+            bool arrowPressed = false;
+            if (config->customArrowButtonBackground)
+            {
+                const ImVec2 comboPosition = ImGui::GetCursorScreenPos();
+                const float comboWidth = ImGui::CalcItemWidth();
+                const float arrowSize = ImGui::GetFrameHeight();
+                const ImVec2 arrowMin{comboPosition.x + comboWidth - arrowSize, comboPosition.y};
+                const ImVec2 arrowMax{comboPosition.x + comboWidth, comboPosition.y + arrowSize};
+                arrowPressed =
+                    ImGui::IsMouseDown(ImGuiMouseButton_Left) &&
+                    ImGui::IsMouseHoveringRect(arrowMin, arrowMax, false);
+                if (arrowPressed)
+                {
+                    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, config->arrowButtonBackgroundActive);
+                }
+            }
+
+            const bool isOpen = ImGui::BeginCombo(name.c_str(), preview.c_str());
+            if (arrowPressed)
+            {
+                ImGui::PopStyleColor();
+            }
+            if (isOpen)
             {
                 for (const auto& item : items)
                 {
